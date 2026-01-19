@@ -70,3 +70,4 @@ AI-Fitness is a machine learning-powered web application that provides personali
 - Deploy on cloud platforms for scalability
 
 
+"# AI-fitness-planner" 
