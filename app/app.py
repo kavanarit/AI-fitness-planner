@@ -2,6 +2,7 @@ from flask import Flask, request, render_template
 import pickle
 import pandas as pd
 import os
+from .utils import calculate_bmi, calculate_bmr
 
 app = Flask(__name__, template_folder='templates')
 
@@ -26,17 +27,6 @@ with open(os.path.join(model_dir, 'workout_plan_model.pkl'), 'rb') as f:
 preprocessor_path = os.path.join(os.path.dirname(__file__), '..', 'data', 'preprocessed', 'preprocessor.pkl')
 with open(preprocessor_path, 'rb') as f:
     preprocessor = pickle.load(f)
-
-# Function to calculate BMI
-def calculate_bmi(weight, height):
-    return weight / (height / 100) ** 2
-
-# Function to calculate BMR using the Mifflin-St Jeor Equation
-def calculate_bmr(age, weight, height, gender):
-    if gender == 'Male':
-        return 10 * weight + 6.25 * height - 5 * age + 5
-    else:
-        return 10 * weight + 6.25 * height - 5 * age - 161
 
 @app.route('/')
 def landing_page():
